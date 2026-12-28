@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drift-lint"
+version = "0.1.0"
+description = "Audit IaC configs (Terraform HCL, Ansible YAML) for configuration drift — resources without state tracking, security groups with open ingress, and secrets in plain text."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "xuange-hu", email = "2149394574@qq.com" }]
+keywords = ["iac", "terraform", "ansible", "drift", "security", "audit"]
+
+[project.scripts]
+drift-lint = "drift_lint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
